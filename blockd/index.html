@@ -188,7 +188,7 @@
   /* Milestone strip. Same height as the old sale strips (78.84 / 70.05 px), so the store frame heights with a strip still apply. */
   .proof { position: relative; box-sizing: border-box; height: 78.84px; margin: -34px -28px 28px; padding: 0 28px; max-width: none; overflow: hidden;
     display: flex; align-items: center; gap: 14px; color: #fff; line-height: 1; font-weight: 800; font-stretch: 112%; background: #0d121c; border-bottom: 3px solid var(--accent); }
-  .proof-n { position: relative; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .proof-n { position: relative; flex: none; min-width: 111px; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
   .proof-n b { display: inline-block; font-weight: inherit; animation: proof-pop .5s cubic-bezier(.2,1.6,.4,1) 1.55s both; }
   .proof-t { position: relative; font-size: 27px; }
   /* real Blockd shapes, rendered in isometric view with the add-on: they drop in one by one */
@@ -201,7 +201,7 @@
   @media (max-width: 715px) { .proof-art .p1 { display: none; } }
   @media (max-width: 632px) { .proof-art .p2 { display: none; } }
   @media (max-width: 548px) { .proof-art { display: none; } }
-  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 34px; } .proof-t { font-size: 17px; }
+  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 34px; min-width: 76px; } .proof-t { font-size: 17px; }
     .proof-art { display: flex; right: 8px; top: 4px; height: 60px; } .proof-art img { height: 60px; } }
   @media (max-width: 356px) { .proof-art { display: none; } }
 </style>

@@ -190,23 +190,60 @@
     display: flex; align-items: center; gap: 14px; color: #fff; line-height: 1; font-weight: 800; font-stretch: 112%;
     background: linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(0deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 26px 26px, #0d121c;
     animation: proof-grid 9s linear infinite; }
-  .proof-n { position: relative; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; text-shadow: 0 0 22px rgba(240,138,36,.45); }
+  .proof-n { position: relative; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
   .proof-n b { display: inline-block; font-weight: inherit; animation: proof-pop .5s cubic-bezier(.2,1.6,.4,1) 1.55s both; }
   .proof-t { position: relative; font-size: 27px; }
   .proof-art { position: absolute; right: 28px; bottom: 3px; width: 290px; height: 58px; overflow: hidden; }
-  .proof-art path { --c: #c4c8cf; fill: var(--c); stroke: var(--accent); stroke-width: 0; animation: proof-piece 9s ease-out var(--d) infinite both; }
-  .proof-art .f { --c: #74819b; }
-  .proof-art .c { --c: var(--accent); }
+  .proof-art .pc { transform-box: fill-box; transform-origin: 50% 100%; animation: 10s cubic-bezier(.2,.9,.3,1) infinite both; }
+  .proof-art .gh { fill: rgba(240,138,36,.32); stroke: var(--accent); stroke-width: 1.4; animation: 10s linear infinite both; }
+  .proof-art .so { animation: 10s linear infinite both; }
+  /* each piece is pulled up as an orange ghost, then turns solid: the way Blockd draws */
+  .proof-art .p0 { animation-name: pg0; } .proof-art .p0 .gh { animation-name: ph0; } .proof-art .p0 .so { animation-name: ps0; }
+  @keyframes pg0 { 0%, 3.0% { transform: scaleY(0); opacity: 1; } 9.0%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph0 { 0%, 10.0% { opacity: 1; } 13.0%, 100% { opacity: 0; } }
+  @keyframes ps0 { 0%, 10.0% { opacity: 0; } 13.0%, 100% { opacity: 1; } }
+  .proof-art .p1 { animation-name: pg1; } .proof-art .p1 .gh { animation-name: ph1; } .proof-art .p1 .so { animation-name: ps1; }
+  @keyframes pg1 { 0%, 6.6% { transform: scaleY(0); opacity: 1; } 12.6%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph1 { 0%, 13.6% { opacity: 1; } 16.6%, 100% { opacity: 0; } }
+  @keyframes ps1 { 0%, 13.6% { opacity: 0; } 16.6%, 100% { opacity: 1; } }
+  .proof-art .p2 { animation-name: pg2; } .proof-art .p2 .gh { animation-name: ph2; } .proof-art .p2 .so { animation-name: ps2; }
+  @keyframes pg2 { 0%, 10.2% { transform: scaleY(0); opacity: 1; } 16.2%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph2 { 0%, 17.2% { opacity: 1; } 20.2%, 100% { opacity: 0; } }
+  @keyframes ps2 { 0%, 17.2% { opacity: 0; } 20.2%, 100% { opacity: 1; } }
+  .proof-art .p3 { animation-name: pg3; } .proof-art .p3 .gh { animation-name: ph3; } .proof-art .p3 .so { animation-name: ps3; }
+  @keyframes pg3 { 0%, 13.8% { transform: scaleY(0); opacity: 1; } 19.8%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph3 { 0%, 20.8% { opacity: 1; } 23.8%, 100% { opacity: 0; } }
+  @keyframes ps3 { 0%, 20.8% { opacity: 0; } 23.8%, 100% { opacity: 1; } }
+  .proof-art .p4 { animation-name: pg4; } .proof-art .p4 .gh { animation-name: ph4; } .proof-art .p4 .so { animation-name: ps4; }
+  @keyframes pg4 { 0%, 17.4% { transform: scaleY(0); opacity: 1; } 23.4%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph4 { 0%, 24.4% { opacity: 1; } 27.4%, 100% { opacity: 0; } }
+  @keyframes ps4 { 0%, 24.4% { opacity: 0; } 27.4%, 100% { opacity: 1; } }
+  .proof-art .p5 { animation-name: pg5; } .proof-art .p5 .gh { animation-name: ph5; } .proof-art .p5 .so { animation-name: ps5; }
+  @keyframes pg5 { 0%, 21.0% { transform: scaleY(0); opacity: 1; } 27.0%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph5 { 0%, 28.0% { opacity: 1; } 31.0%, 100% { opacity: 0; } }
+  @keyframes ps5 { 0%, 28.0% { opacity: 0; } 31.0%, 100% { opacity: 1; } }
+  .proof-art .p6 { animation-name: pg6; } .proof-art .p6 .gh { animation-name: ph6; } .proof-art .p6 .so { animation-name: ps6; }
+  @keyframes pg6 { 0%, 24.6% { transform: scaleY(0); opacity: 1; } 30.6%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph6 { 0%, 31.6% { opacity: 1; } 34.6%, 100% { opacity: 0; } }
+  @keyframes ps6 { 0%, 31.6% { opacity: 0; } 34.6%, 100% { opacity: 1; } }
+  .proof-art .p7 { animation-name: pg7; } .proof-art .p7 .gh { animation-name: ph7; } .proof-art .p7 .so { animation-name: ps7; }
+  @keyframes pg7 { 0%, 28.2% { transform: scaleY(0); opacity: 1; } 34.2%, 92% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(1); opacity: 0; } }
+  @keyframes ph7 { 0%, 35.2% { opacity: 1; } 38.2%, 100% { opacity: 0; } }
+  @keyframes ps7 { 0%, 35.2% { opacity: 0; } 38.2%, 100% { opacity: 1; } }
+  /* then the player runs the level: past the doorway, up the stairs, over the platform and down */
+  .proof-art .pl { fill: #8b5cf6; animation: proof-run 10s linear infinite both; }
+  @keyframes proof-run { 0%, 37% { transform: translate(6px, 60px); opacity: 0; } 39% { transform: translate(6px, 60px); opacity: 1; }
+    50% { transform: translate(74px, 60px); } 52% { transform: translate(83px, 52px); } 54% { transform: translate(93px, 44px); } 56% { transform: translate(103px, 36px); }
+    58% { transform: translate(113px, 28px); } 60% { transform: translate(123px, 20px); } 70% { transform: translate(186px, 20px); } 72% { transform: translate(193px, 14px); }
+    75% { transform: translate(198px, 48px); } 76% { transform: translate(211px, 48px); } 78% { transform: translate(224px, 44px); } 80% { transform: translate(227px, 60px); opacity: 1; }
+    88% { transform: translate(227px, 60px); opacity: 1; } 92%, 100% { transform: translate(227px, 60px); opacity: 0; } }
   /* an orange line draws along the bottom, the way a wall is drawn */
-  .proof::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: proof-draw 8s cubic-bezier(.3,.7,.2,1) infinite both; }
-  .proof::before { content: ""; position: absolute; bottom: -3px; left: 0; width: 9px; height: 9px; background: #fff; z-index: 1; animation: proof-cursor 8s cubic-bezier(.3,.7,.2,1) infinite both; }
+  .proof::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: proof-draw 10s cubic-bezier(.3,.7,.2,1) infinite both; }
+  .proof::before { content: ""; position: absolute; bottom: -3px; left: 0; width: 9px; height: 9px; background: #fff; z-index: 1; animation: proof-cursor 10s cubic-bezier(.3,.7,.2,1) infinite both; }
   @keyframes proof-grid { to { background-position: 26px 0, 0 26px, 0 0; } }
   @keyframes proof-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  /* each piece shows as an orange ghost first, then turns solid: the way Blockd draws */
-  @keyframes proof-piece { 0% { opacity: 0; fill: var(--accent); fill-opacity: .3; stroke-width: 1.5; } 3%, 9% { opacity: 1; fill: var(--accent); fill-opacity: .3; stroke-width: 1.5; }
-    13%, 88% { opacity: 1; fill: var(--c); fill-opacity: 1; stroke-width: 0; } 94%, 100% { opacity: 0; fill: var(--c); fill-opacity: 1; stroke-width: 0; } }
-  @keyframes proof-draw { 0% { transform: scaleX(0); opacity: 1; } 30%, 90% { transform: scaleX(1); opacity: 1; } 97%, 100% { transform: scaleX(1); opacity: 0; } }
-  @keyframes proof-cursor { 0% { left: 0; opacity: 1; } 30% { left: calc(100% - 9px); opacity: 1; } 36%, 100% { left: calc(100% - 9px); opacity: 0; } }
+  @keyframes proof-draw { 0% { transform: scaleX(0); opacity: 1; } 26%, 92% { transform: scaleX(1); opacity: 1; } 97%, 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes proof-cursor { 0% { left: 0; opacity: 1; } 26% { left: calc(100% - 9px); opacity: 1; } 31%, 100% { left: calc(100% - 9px); opacity: 0; } }
   @media (max-width: 760px) { .proof-art { width: 240px; } }
   @media (max-width: 690px) { .proof-art { width: 170px; } }
   @media (max-width: 640px) { .proof-art { width: 70px; } }
@@ -218,7 +255,7 @@
 <body>
 <main>
 
-  <p class="proof"><span class="proof-n"><span data-count="90">90</span><b>+</b></span><span class="proof-t">sales in a month!</span><svg class="proof-art" viewBox="0 0 300 60" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path class="w" style="--d:0.35s" fill-rule="evenodd" d="M0 60V16h70v44H46V34H28v26Z"/><path class="f" style="--d:0.73s" fill-rule="evenodd" d="M78 60v-8h10v-8h10v-8h10v-8h10v-8h10v40Z"/><path class="f" style="--d:1.11s" fill-rule="evenodd" d="M128 20h64v6h-64Z"/><path class="f" style="--d:1.49s" fill-rule="evenodd" d="M134 26h6v34h-6Z"/><path class="f" style="--d:1.87s" fill-rule="evenodd" d="M180 26h6v34h-6Z"/><path class="c" style="--d:2.25s" fill-rule="evenodd" d="M148 46h18v14h-18Z"/><path class="c" style="--d:2.63s" fill-rule="evenodd" d="M200 48h22v12h-22Z"/><path class="w" style="--d:3.01s" fill-rule="evenodd" d="M232 60V10h68v50ZM252 26v16h26V26Z"/></svg></p>
+  <p class="proof"><span class="proof-n"><span data-count="90">90</span><b>+</b></span><span class="proof-t">sales in a month!</span><svg class="proof-art" viewBox="0 0 300 60" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><pattern id="pw" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#c6cad1"/><path d="M10 0V10H0" fill="none" stroke="#9aa0ab" stroke-width=".8"/></pattern><pattern id="pf" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#74819b"/><path d="M10 0V10H0" fill="none" stroke="#56627b" stroke-width=".8"/></pattern><pattern id="pc" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f08a24"/><path d="M10 0V10H0" fill="none" stroke="#b9620f" stroke-width=".8"/></pattern></defs><g class="pc p0"><path class="gh" fill-rule="evenodd" d="M0 60V16h70v44H46V34H28v26Z"/><path class="so" fill="url(#pw)" fill-rule="evenodd" d="M0 60V16h70v44H46V34H28v26Z"/></g><g class="pc p1"><path class="gh" fill-rule="evenodd" d="M78 60v-8h10v-8h10v-8h10v-8h10v-8h10v40Z"/><path class="so" fill="url(#pf)" fill-rule="evenodd" d="M78 60v-8h10v-8h10v-8h10v-8h10v-8h10v40Z"/></g><g class="pc p2"><path class="gh" fill-rule="evenodd" d="M134 26h6v34h-6Z"/><path class="so" fill="url(#pf)" fill-rule="evenodd" d="M134 26h6v34h-6Z"/></g><g class="pc p3"><path class="gh" fill-rule="evenodd" d="M180 26h6v34h-6Z"/><path class="so" fill="url(#pf)" fill-rule="evenodd" d="M180 26h6v34h-6Z"/></g><g class="pc p4"><path class="gh" fill-rule="evenodd" d="M128 20h64v6h-64Z"/><path class="so" fill="url(#pf)" fill-rule="evenodd" d="M128 20h64v6h-64Z"/></g><g class="pc p5"><path class="gh" fill-rule="evenodd" d="M148 46h18v14h-18Z"/><path class="so" fill="url(#pc)" fill-rule="evenodd" d="M148 46h18v14h-18Z"/></g><g class="pc p6"><path class="gh" fill-rule="evenodd" d="M200 48h22v12h-22Z"/><path class="so" fill="url(#pc)" fill-rule="evenodd" d="M200 48h22v12h-22Z"/></g><g class="pc p7"><path class="gh" fill-rule="evenodd" d="M232 60V10h68v50ZM252 26v16h26V26Z"/><path class="so" fill="url(#pw)" fill-rule="evenodd" d="M232 60V10h68v50ZM252 26v16h26V26Z"/></g><rect class="pl" x="-3" y="-16" width="6" height="16" rx="3"/></svg></p>
 
 
   <h1>Block out game levels on the grid.</h1>

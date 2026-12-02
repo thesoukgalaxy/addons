@@ -186,15 +186,39 @@
   }
   .aside { margin: -6px 0 24px; color: var(--soft); font-size: 15px; line-height: 1.55; }
   /* Milestone strip. Same height as the old sale strips (78.84 / 70.05 px), so the store frame heights with a strip still apply. */
-  .proof { margin: -34px -28px 28px; padding: 14px 28px 13px; max-width: none; background: var(--accent); color: #17100a; text-align: center; font-size: 25px; line-height: 1.2; font-weight: 800; font-stretch: 112%; }
-  .proof small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.3; font-weight: 700; font-stretch: 100%; }
-  @media (max-width: 520px) { .proof { margin: -26px -16px 22px; padding: 12px 16px 11px; font-size: 21px; } }
+  .proof { position: relative; box-sizing: border-box; height: 78.84px; margin: -34px -28px 28px; padding: 0 28px; max-width: none; overflow: hidden;
+    display: flex; align-items: center; gap: 14px; color: #fff; line-height: 1; font-weight: 800; font-stretch: 112%;
+    background: linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(0deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 26px 26px, #0d121c;
+    animation: proof-grid 9s linear infinite; }
+  .proof-n { position: relative; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; text-shadow: 0 0 22px rgba(240,138,36,.45); }
+  .proof-n b { display: inline-block; font-weight: inherit; animation: proof-pop .5s cubic-bezier(.2,1.6,.4,1) 1.55s both; }
+  .proof-t { position: relative; font-size: 27px; }
+  .proof-art { position: absolute; right: 28px; bottom: 3px; width: 290px; height: 58px; overflow: hidden; }
+  .proof-art path { --c: #c4c8cf; fill: var(--c); stroke: var(--accent); stroke-width: 0; animation: proof-piece 9s ease-out var(--d) infinite both; }
+  .proof-art .f { --c: #74819b; }
+  .proof-art .c { --c: var(--accent); }
+  /* an orange line draws along the bottom, the way a wall is drawn */
+  .proof::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: proof-draw 8s cubic-bezier(.3,.7,.2,1) infinite both; }
+  .proof::before { content: ""; position: absolute; bottom: -3px; left: 0; width: 9px; height: 9px; background: #fff; z-index: 1; animation: proof-cursor 8s cubic-bezier(.3,.7,.2,1) infinite both; }
+  @keyframes proof-grid { to { background-position: 26px 0, 0 26px, 0 0; } }
+  @keyframes proof-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  /* each piece shows as an orange ghost first, then turns solid: the way Blockd draws */
+  @keyframes proof-piece { 0% { opacity: 0; fill: var(--accent); fill-opacity: .3; stroke-width: 1.5; } 3%, 9% { opacity: 1; fill: var(--accent); fill-opacity: .3; stroke-width: 1.5; }
+    13%, 88% { opacity: 1; fill: var(--c); fill-opacity: 1; stroke-width: 0; } 94%, 100% { opacity: 0; fill: var(--c); fill-opacity: 1; stroke-width: 0; } }
+  @keyframes proof-draw { 0% { transform: scaleX(0); opacity: 1; } 30%, 90% { transform: scaleX(1); opacity: 1; } 97%, 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes proof-cursor { 0% { left: 0; opacity: 1; } 30% { left: calc(100% - 9px); opacity: 1; } 36%, 100% { left: calc(100% - 9px); opacity: 0; } }
+  @media (max-width: 760px) { .proof-art { width: 240px; } }
+  @media (max-width: 690px) { .proof-art { width: 170px; } }
+  @media (max-width: 640px) { .proof-art { width: 70px; } }
+  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 34px; } .proof-t { font-size: 17px; }
+    .proof-art { right: 14px; bottom: 3px; width: 70px; height: 46px; } }
+  @media (max-width: 350px) { .proof-art { display: none; } }
 </style>
 </head>
 <body>
 <main>
 
-  <p class="proof">90+ sales in a month!<small>Rated 5 stars on Superhive.</small></p>
+  <p class="proof"><span class="proof-n"><span data-count="90">90</span><b>+</b></span><span class="proof-t">sales in a month!</span><svg class="proof-art" viewBox="0 0 300 60" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path class="w" style="--d:0.35s" fill-rule="evenodd" d="M0 60V16h70v44H46V34H28v26Z"/><path class="f" style="--d:0.73s" fill-rule="evenodd" d="M78 60v-8h10v-8h10v-8h10v-8h10v-8h10v40Z"/><path class="f" style="--d:1.11s" fill-rule="evenodd" d="M128 20h64v6h-64Z"/><path class="f" style="--d:1.49s" fill-rule="evenodd" d="M134 26h6v34h-6Z"/><path class="f" style="--d:1.87s" fill-rule="evenodd" d="M180 26h6v34h-6Z"/><path class="c" style="--d:2.25s" fill-rule="evenodd" d="M148 46h18v14h-18Z"/><path class="c" style="--d:2.63s" fill-rule="evenodd" d="M200 48h22v12h-22Z"/><path class="w" style="--d:3.01s" fill-rule="evenodd" d="M232 60V10h68v50ZM252 26v16h26V26Z"/></svg></p>
 
 
   <h1>Block out game levels on the grid.</h1>
@@ -348,6 +372,14 @@
 
 </main>
 <script>
+  /* Milestone strip: count the number up once the page shows */
+  (function () {
+    var el = document.querySelector(".proof [data-count]"); if (!el) return;
+    var to = parseInt(el.getAttribute("data-count"), 10), t0 = null, dur = 1500;
+    function step(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+    el.textContent = "0"; requestAnimationFrame(step);
+  })();
+
   // Play each clip while it is on screen, like the GIFs these replaced. Click a clip to pause it.
   const clips = document.querySelectorAll('.clip video');
   clips.forEach(v => {

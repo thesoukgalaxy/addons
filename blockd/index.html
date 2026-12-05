@@ -188,27 +188,28 @@
   /* Milestone strip. Same height as the old sale strips (78.84 / 70.05 px), so the store frame heights with a strip still apply. */
   .proof { position: relative; box-sizing: border-box; height: 78.84px; margin: -34px -28px 28px; padding: 0 28px; max-width: none; overflow: hidden;
     display: flex; align-items: center; gap: 14px; color: #fff; line-height: 1; font-weight: 800; font-stretch: 112%; background: #0d121c; border-bottom: 3px solid var(--accent); }
-  .proof-n { position: relative; flex: none; min-width: 111px; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
-  .proof-n b { display: inline-block; font-weight: inherit; animation: proof-pop .5s cubic-bezier(.2,1.6,.4,1) 1.55s both; }
-  .proof-t { position: relative; font-size: 27px; }
+  .proof-n { position: relative; flex: none; white-space: nowrap; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .proof-n b { font-weight: inherit; }
+  .proof-t { position: relative; font-size: 27px; letter-spacing: .5px; white-space: nowrap; }
+  .proof-t small { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; font-stretch: 100%; letter-spacing: .2px; color: #aab4c5; }
   /* real Blockd shapes, rendered in isometric view with the add-on: they drop in one by one */
   .proof-art { position: absolute; right: 22px; bottom: 1px; display: flex; align-items: flex-end; gap: 14px; }
   .proof-art img { display: block; width: auto; height: 74px; animation: proof-tile 12s cubic-bezier(.2,.9,.3,1) infinite both; }
   .proof-art .p-stairs { animation-delay: .25s; } .proof-art .p-cover { height: 62px; animation-delay: .5s; } .proof-art .p-door { height: 72px; }
   @keyframes proof-tile { 0%, 4% { transform: translateY(-14px); opacity: 0; } 9%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: translateY(6px); opacity: 0; } }
   @keyframes proof-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  @media (max-width: 770px) { .proof-art .p-cover { display: none; } }
-  @media (max-width: 646px) { .proof-art .p-stairs { display: none; } }
-  @media (min-width: 521px) and (max-width: 545px) { .proof-art { display: none; } }
-  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 34px; min-width: 76px; } .proof-t { font-size: 17px; }
+  @media (max-width: 805px) { .proof-art .p-cover { display: none; } }
+  @media (max-width: 696px) { .proof-art .p-stairs { display: none; } }
+  @media (min-width: 521px) and (max-width: 595px) { .proof-art { display: none; } }
+  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 32px; } .proof-t { font-size: 16px; letter-spacing: .2px; } .proof-t small { margin-top: 4px; font-size: 11px; }
     .proof-art { right: 8px; } .proof-art .p-door { height: 60px; } }
-  @media (max-width: 345px) { .proof-art { display: none; } }
+  @media (max-width: 371px) { .proof-art { display: none; } }
 </style>
 </head>
 <body>
 <main>
 
-  <p class="proof"><span class="proof-n"><span data-count="90">90</span><b>+</b></span><span class="proof-t">sales in a month!</span><span class="proof-art" aria-hidden="true"><img class="pt p-door" src="media/proof_door.png?2" width="80" height="72" alt=""><img class="pt p-stairs" src="media/proof_stairs.png?2" width="86" height="74" alt=""><img class="pt p-cover" src="media/proof_cover.png?2" width="95" height="62" alt=""></span></p>
+  <p class="proof"><span class="proof-n">&minus;35<b>%</b></span><span class="proof-t">LAUNCH OFFER<small>Until December 12</small></span><span class="proof-art" aria-hidden="true"><img class="pt p-door" src="media/proof_door.png?2" width="80" height="72" alt=""><img class="pt p-stairs" src="media/proof_stairs.png?2" width="86" height="74" alt=""><img class="pt p-cover" src="media/proof_cover.png?2" width="95" height="62" alt=""></span></p>
 
 
   <h1>Block out game levels on the grid.</h1>

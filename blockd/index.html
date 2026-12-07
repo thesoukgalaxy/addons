@@ -188,35 +188,27 @@
   /* Milestone strip. Same height as the old sale strips (78.84 / 70.05 px), so the store frame heights with a strip still apply. */
   .proof { position: relative; box-sizing: border-box; height: 78.84px; margin: -34px -28px 28px; padding: 0 28px; max-width: none; overflow: hidden;
     display: flex; align-items: center; gap: 14px; color: #fff; line-height: 1; font-weight: 800; font-stretch: 112%; background: #0d121c; border-bottom: 3px solid var(--accent); }
-  .proof-n { position: relative; flex: none; white-space: nowrap; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
-  .proof-n b { display: inline-block; font-weight: inherit; transform-origin: 30% 70%; animation: proof-pop 6s cubic-bezier(.2,1.6,.4,1) 1.1s infinite; }
-  /* light sweep across the strip */
-  .proof::after { content: ""; position: absolute; top: 0; bottom: 0; left: -180px; width: 130px; pointer-events: none; transform: skewX(-18deg);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); animation: proof-sheen 6s ease-in-out 1.1s infinite; }
-  .proof-t small s { color: #7f8aa0; text-decoration-thickness: 1.5px; }
-  .proof-t small i { display: inline-block; font-style: normal; font-weight: 800; color: var(--accent); animation: proof-price 6s cubic-bezier(.2,1.6,.4,1) 1.3s infinite; }
-  .proof-t { position: relative; font-size: 27px; letter-spacing: .5px; white-space: nowrap; }
-  .proof-t small { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; font-stretch: 100%; letter-spacing: .2px; color: #aab4c5; }
+  .proof-n { position: relative; flex: none; min-width: 111px; color: var(--accent); font-size: 50px; font-stretch: 125%; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .proof-n b { display: inline-block; font-weight: inherit; animation: proof-pop .5s cubic-bezier(.2,1.6,.4,1) 1.55s both; }
+  .proof-t { position: relative; font-size: 27px; }
   /* real Blockd shapes, rendered in isometric view with the add-on: they drop in one by one */
   .proof-art { position: absolute; right: 22px; bottom: 1px; display: flex; align-items: flex-end; gap: 14px; }
   .proof-art img { display: block; width: auto; height: 74px; animation: proof-tile 12s cubic-bezier(.2,.9,.3,1) infinite both; }
   .proof-art .p-stairs { animation-delay: .25s; } .proof-art .p-cover { height: 62px; animation-delay: .5s; } .proof-art .p-door { height: 72px; }
   @keyframes proof-tile { 0%, 4% { transform: translateY(-14px); opacity: 0; } 9%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: translateY(6px); opacity: 0; } }
-  @keyframes proof-pop { 0%, 12%, 100% { transform: none; } 5% { transform: scale(1.28) rotate(-8deg); } }
-  @keyframes proof-price { 0%, 14%, 100% { transform: none; } 6% { transform: scale(1.22); } }
-  @keyframes proof-sheen { 0% { left: -180px; } 30%, 100% { left: 110%; } }
-  @media (max-width: 805px) { .proof-art .p-cover { display: none; } }
-  @media (max-width: 696px) { .proof-art .p-stairs { display: none; } }
-  @media (min-width: 521px) and (max-width: 595px) { .proof-art { display: none; } }
-  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 32px; } .proof-t { font-size: 16px; letter-spacing: .2px; } .proof-t small { margin-top: 4px; font-size: 11px; }
+  @keyframes proof-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (max-width: 770px) { .proof-art .p-cover { display: none; } }
+  @media (max-width: 646px) { .proof-art .p-stairs { display: none; } }
+  @media (min-width: 521px) and (max-width: 545px) { .proof-art { display: none; } }
+  @media (max-width: 520px) { .proof { height: 70.05px; margin: -26px -16px 22px; padding: 0 16px; gap: 9px; } .proof-n { font-size: 34px; min-width: 76px; } .proof-t { font-size: 17px; }
     .proof-art { right: 8px; } .proof-art .p-door { height: 60px; } }
-  @media (max-width: 371px) { .proof-art { display: none; } }
+  @media (max-width: 345px) { .proof-art { display: none; } }
 </style>
 </head>
 <body>
 <main>
 
-  <p class="proof"><span class="proof-n">&minus;<span data-count="35">35</span><b>%</b></span><span class="proof-t">LAUNCH OFFER<small><s>$15</s> <i>$9.75</i> &middot; until December 12</small></span><span class="proof-art" aria-hidden="true"><img class="pt p-door" src="media/proof_door.png?2" width="80" height="72" alt=""><img class="pt p-stairs" src="media/proof_stairs.png?2" width="86" height="74" alt=""><img class="pt p-cover" src="media/proof_cover.png?2" width="95" height="62" alt=""></span></p>
+  <p class="proof"><span class="proof-n"><span data-count="90">90</span><b>+</b></span><span class="proof-t">sales in a month!</span><span class="proof-art" aria-hidden="true"><img class="pt p-door" src="media/proof_door.png?2" width="80" height="72" alt=""><img class="pt p-stairs" src="media/proof_stairs.png?2" width="86" height="74" alt=""><img class="pt p-cover" src="media/proof_cover.png?2" width="95" height="62" alt=""></span></p>
 
 
   <h1>Block out game levels on the grid.</h1>
@@ -370,15 +362,12 @@
 
 </main>
 <script>
-  /* Offer strip: count the discount up once the page shows (the number stays as written if the page is hidden) */
+  /* Milestone strip: count the number up once the page shows */
   (function () {
     var el = document.querySelector(".proof [data-count]"); if (!el) return;
-    var to = parseInt(el.getAttribute("data-count"), 10), from = 10, t0 = null, dur = 1100;
-    var done = false;
-    function step(ts) { if (done) return; if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / dur); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); else done = true; }
-    requestAnimationFrame(step);
-    /* never leave a wrong discount on screen if frames are throttled */
-    setTimeout(function () { done = true; el.textContent = to; }, dur + 500);
+    var to = parseInt(el.getAttribute("data-count"), 10), t0 = null, dur = 1500;
+    function step(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+    el.textContent = "0"; requestAnimationFrame(step);
   })();
 
   // Play each clip while it is on screen, like the GIFs these replaced. Click a clip to pause it.
